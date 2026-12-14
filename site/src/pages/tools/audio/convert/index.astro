@@ -1,0 +1,10 @@
+---
+import ToolShell from '~/layouts/ToolShell.astro';
+import ConvertTool from '~/components/ConvertTool';
+const steps = [{"title":"Add a file","text":"Drop an audio file or pick one from your device."},{"title":"Choose the output","text":"Pick MP3 or WAV, a bitrate and mono or stereo."},{"title":"Convert","text":"Press Convert and the new file downloads."}];
+const faqs = [{"question":"Which files can I open?","answer":"Any audio your browser can decode. This is usually MP3, WAV, M4A, OGG and FLAC."},{"question":"Is the file uploaded?","answer":"No. The conversion runs on your device."},{"question":"Which format is best?","answer":"MP3 gives small files. WAV keeps full quality but is large."}];
+---
+
+<ToolShell slug="convert" name="Convert audio" tagline="Turn audio into WAV or MP3 in your browser." description="Free online audio converter. Convert MP3, WAV, M4A, OGG and FLAC files to MP3 or WAV in your browser. No upload." steps={steps} faqs={faqs} privacyNote="Runs fully in your browser. Your audio never leaves your device.">
+  <ConvertTool client:load />
+</ToolShell>

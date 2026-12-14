@@ -1,0 +1,10 @@
+---
+import ToolShell from '~/layouts/ToolShell.astro';
+import SttTool from '~/components/SttTool';
+const steps = [{"title":"Pick a language","text":"Choose the language you will speak."},{"title":"Start listening","text":"Allow the microphone and start talking."},{"title":"Copy the text","text":"Tidy the text, edit it, then copy it."}];
+const faqs = [{"question":"Is my voice uploaded?","answer":"Recognition is done by your browser. Chrome and Edge may send audio to the browser vendor speech service. Check your browser privacy page."},{"question":"Which browsers work?","answer":"Chrome and Edge work best. Firefox does not support it."},{"question":"Can I edit the text?","answer":"Yes. The transcript box is editable."}];
+---
+
+<ToolShell slug="speech-to-text" name="Speech to text" tagline="Turn your speech into text as you talk." description="Free online speech to text. Talk into your microphone and get a transcript in English, Hindi and other languages." steps={steps} faqs={faqs} privacyNote="Speech is handled by your browser. Chrome and Edge may use the vendor speech service.">
+  <SttTool client:load />
+</ToolShell>

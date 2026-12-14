@@ -1,0 +1,19 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+
+interface Props { title?: string; description?: string }
+const { title = 'Tools', description = 'ORIZ tools hub: free browser tools for files, text, design, security and more.' } = Astro.props;
+const nav = [
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Guides', href: '/read/' },
+];
+---
+
+<Base title={title} description={description} siteName="ORIZ Tools" siteUrl="https://oriz.in" jsonLd={[]}>
+  <Header slot="header" name="ORIZ Tools" homeHref="/tools/audio/" section="Tools" nav={nav} />
+  <slot />
+  <Footer slot="footer" name="ORIZ Tools" blurb="Free tools that run in your browser." sectionTitle="Tools" links={nav} toolsTitle="Tools" tools={[]} more={[]} credit="Tools run on your device." />
+</Base>

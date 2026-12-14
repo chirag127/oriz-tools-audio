@@ -1,0 +1,24 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
+import { relatedFor } from '~/lib/tools';
+
+interface Props {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  steps: readonly { title: string; text: string }[];
+  faqs: readonly { question: string; answer: string }[];
+  privacyNote?: string;
+}
+const { slug, name, tagline, description, steps, faqs, privacyNote } = Astro.props;
+---
+
+<BaseLayout title={`${name} - Free online audio tool`} description={description}>
+  <div class="mx-auto w-full max-w-4xl">
+    <ToolPage name={name} tagline={tagline} steps={steps} faqs={faqs} related={relatedFor(slug)} privacyNote={privacyNote}>
+      <slot />
+    </ToolPage>
+  </div>
+</BaseLayout>

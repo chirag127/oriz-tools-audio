@@ -1,0 +1,10 @@
+---
+import ToolShell from '~/layouts/ToolShell.astro';
+import TrimTool from '~/components/TrimTool';
+const steps = [{"title":"Add a file","text":"Drop an audio file or pick one from your device."},{"title":"Set start and end","text":"Move the sliders or type a time like 1:30."},{"title":"Save","text":"Preview the cut, then save it as WAV or MP3."}];
+const faqs = [{"question":"Is the file uploaded?","answer":"No. Trimming runs on your device."},{"question":"Can I type exact times?","answer":"Yes. Type seconds like 90 or a time like 1:30.5 and leave the box."},{"question":"Does trimming lose quality?","answer":"WAV output keeps full quality. MP3 output is encoded again at 192 kbps."}];
+---
+
+<ToolShell slug="trim" name="Trim audio" tagline="Cut an audio file to the part you want." description="Free online audio trimmer. Cut an audio file to a start and end time, preview it, and save as WAV or MP3. No upload." steps={steps} faqs={faqs} privacyNote="Runs fully in your browser. Your audio never leaves your device.">
+  <TrimTool client:load />
+</ToolShell>

@@ -1,0 +1,10 @@
+---
+import ToolShell from '~/layouts/ToolShell.astro';
+import RecorderTool from '~/components/RecorderTool';
+const steps = [{"title":"Allow the microphone","text":"Press Start recording and allow microphone access."},{"title":"Record","text":"Pause and resume as needed, then press Stop."},{"title":"Download","text":"Play it back and download the file."}];
+const faqs = [{"question":"Is my recording uploaded?","answer":"No. The recording stays in your browser until you download it."},{"question":"What file type do I get?","answer":"It depends on your browser. Chrome and Firefox make WebM or OGG. Safari makes M4A."},{"question":"Why is the microphone blocked?","answer":"Allow it in the address bar of your browser, then try again."}];
+---
+
+<ToolShell slug="voice-recorder" name="Voice recorder" tagline="Record your voice and save the file." description="Free online voice recorder. Record from your microphone, pause, play back and download the file. No upload." steps={steps} faqs={faqs} privacyNote="Runs fully in your browser. Your recording never leaves your device.">
+  <RecorderTool client:load />
+</ToolShell>
