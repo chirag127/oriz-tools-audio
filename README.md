@@ -19,4 +19,4 @@ pnpm test
 pnpm build
 ```
 
-Licensed under MIT.
+Licensed under AGPL-3.0-or-later.

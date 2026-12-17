@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "ORIZ audio tools: text to speech, convert, trim, voice recorder, speech to text. All run in the browser.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
