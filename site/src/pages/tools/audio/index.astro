@@ -1,19 +1,23 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import { TOOLS } from '~/lib/tools';
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
+import { ArrowLeftRightIcon, CaptionsIcon, MicIcon, ScissorsIcon, SpeechIcon } from 'lucide-react';
+import { TOOLS, toolHref } from '~/lib/tools';
+
+const icons = {
+  'text-to-speech': SpeechIcon,
+  convert: ArrowLeftRightIcon,
+  trim: ScissorsIcon,
+  'voice-recorder': MicIcon,
+  'speech-to-text': CaptionsIcon,
+};
+const cards = TOOLS.map((t) => ({ title: t.name, href: toolHref(t.slug), description: t.tagline, icon: icons[t.slug], arrow: true }));
 ---
 
 <BaseLayout title="Audio tools" description="Free audio tools that run in your browser: text to speech, convert, trim, voice recorder and speech to text.">
-  <div class="mx-auto w-full max-w-4xl">
-    <h1 class="text-3xl font-bold tracking-tight">Audio tools</h1>
-    <p class="mt-2 text-lg text-muted-foreground">Free tools that run in your browser. Your audio never leaves your device.</p>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-      {TOOLS.map((t) => (
-        <li class="rounded-lg border p-4">
-          <a class="font-semibold underline-offset-4 hover:underline" href={`/tools/audio/${t.slug}/`}>{t.name}</a>
-          <p class="mt-1 text-sm text-muted-foreground">{t.tagline}</p>
-        </li>
-      ))}
-    </ul>
+  <h1 class="text-3xl font-bold tracking-tight">Audio tools</h1>
+  <p class="mt-2 text-lg text-muted-foreground">Free tools that run in your browser. Your audio never leaves your device.</p>
+  <div class="mt-6">
+    <CardGrid items={cards} label="Audio tools" />
   </div>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
+import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import ToolPage from '@chirag127/oriz-shell/ToolPage.astro';
 import { relatedFor } from '~/lib/tools';
 
@@ -13,12 +14,16 @@ interface Props {
   privacyNote?: string;
 }
 const { slug, name, tagline, description, steps, faqs, privacyNote } = Astro.props;
+// Related tools use the kit link cards (ToolPage's own related list has a different card style).
+const related = relatedFor(slug).map((t) => ({ title: t.name, href: t.href, description: t.tagline, arrow: true }));
 ---
 
 <BaseLayout title={`${name} - Free online audio tool`} description={description}>
-  <div class="mx-auto w-full max-w-4xl">
-    <ToolPage name={name} tagline={tagline} steps={steps} faqs={faqs} related={relatedFor(slug)} privacyNote={privacyNote}>
-      <slot />
-    </ToolPage>
-  </div>
+  <ToolPage name={name} tagline={tagline} steps={steps} faqs={faqs} privacyNote={privacyNote}>
+    <slot />
+  </ToolPage>
+  <section aria-labelledby="related" class="mt-12 space-y-4">
+    <h2 id="related" class="text-2xl font-semibold">Related tools</h2>
+    <CardGrid items={related} cols={2} label="Related tools" />
+  </section>
 </BaseLayout>
