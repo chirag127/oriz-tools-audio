@@ -8,7 +8,7 @@ export { Button, Label, NativeSelect, NativeSelectOption, Textarea };
 
 export function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (
-    <div className="space-y-1.5">
+    <div className="min-w-0 space-y-1.5 [&>[data-slot=native-select-wrapper]]:w-full [&>[data-slot=native-select-wrapper]]:min-w-0 [&>[data-slot=native-select-wrapper]]:max-w-full">
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
     </div>
@@ -19,7 +19,7 @@ export function Notice({ kind = 'info', children }: { kind?: 'info' | 'error'; c
   return (
     <p
       role={kind === 'error' ? 'alert' : 'status'}
-      className={`rounded-md border p-3 text-sm ${kind === 'error' ? 'border-destructive text-destructive' : 'text-muted-foreground'}`}
+      className={`max-w-full rounded-md border p-3 text-sm [overflow-wrap:anywhere] ${kind === 'error' ? 'border-destructive text-destructive' : 'text-muted-foreground'}`}
     >
       {children}
     </p>

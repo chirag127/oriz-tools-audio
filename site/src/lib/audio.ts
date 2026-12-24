@@ -119,12 +119,11 @@ export function renameExt(name: string, ext: string): string {
 export function peaks(samples: Float32Array, buckets: number): { min: number; max: number }[] {
   const out: { min: number; max: number }[] = []
   if (buckets <= 0) return out
-  const size = Math.max(1, Math.floor(samples.length / buckets))
   for (let b = 0; b < buckets; b++) {
     let min = 0
     let max = 0
-    const from = b * size
-    const to = Math.min(samples.length, from + size)
+    const from = Math.floor(b * samples.length / buckets)
+    const to = Math.floor((b + 1) * samples.length / buckets)
     for (let i = from; i < to; i++) {
       const s = samples[i]
       if (s < min) min = s

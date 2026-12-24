@@ -14,12 +14,12 @@ const header = {
 };
 const footer = {
   name,
-  blurb: 'Free audio tools that run in your browser. Your audio never leaves your device.',
+  blurb: 'Free audio tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser’s speech service.',
   sectionTitle: 'Audio tools',
   links: TOOLS.map((t) => ({ label: t.name, href: toolHref(t.slug) })),
   toolsTitle: 'More tools',
   tools: [{ label: 'All tools', href: '/tools/' }, ...OTHER_GROUPS.slice(0, 5)],
-  credit: 'Tools run on your device.',
+  credit: 'Browser-based audio tools.',
 };
 ---
 

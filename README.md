@@ -1,6 +1,6 @@
 # oriz-tools-audio
 
-Audio tools for ORIZ. Every tool runs in your browser. Your audio never leaves your device.
+Audio tools for ORIZ. Every tool runs in your browser. Conversion, trimming and recording stay on your device. Speech features may use the browser vendor's speech service; review your browser's privacy settings before using them.
 
 Tools, at `/tools/audio/<tool>/`:
 
@@ -19,4 +19,4 @@ pnpm test
 pnpm build
 ```
 
-Licensed under AGPL-3.0-or-later.
+Licensed under MIT.

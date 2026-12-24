@@ -170,6 +170,21 @@ describe('settings', () => {
     expect(() => saveSettings({ ...DEFAULT_SETTINGS, rate: 2 })).not.toThrow()
   })
 
+  it('keeps speech settings usable when access to localStorage is blocked', () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get: () => { throw new DOMException('Storage blocked', 'SecurityError') },
+    })
+    try {
+      expect(loadSettings()).toEqual(DEFAULT_SETTINGS)
+      expect(() => saveSettings({ ...DEFAULT_SETTINGS, rate: 1.5 })).not.toThrow()
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'localStorage', original)
+      else Reflect.deleteProperty(globalThis, 'localStorage')
+    }
+  })
+
   it('saveSettings tolerates a throwing store', () => {
     const store = {
       getItem: () => null,

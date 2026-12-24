@@ -1,5 +1,27 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; }
+[data-oriz-tool] {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-oriz-tool] :where(input, select, textarea, audio, canvas) {
+  max-width: 100%;
+}
+
+[data-oriz-tool] input[type='range'] {
+  min-height: 2rem;
+  accent-color: var(--primary);
+}
+
+[data-oriz-tool] input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  [data-oriz-tool] input:focus-visible {
+    outline-color: Highlight;
+  }
+}

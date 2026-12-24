@@ -51,7 +51,7 @@ export default function ConvertTool() {
     <div className="space-y-4">
       <FilePick onFile={load} />
       {file && pcm && (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">
           {file.name}: {formatTime(pcmDuration(pcm))}, {pcm.sampleRate} Hz, {pcm.channels.length} channel(s), {formatBytes(file.size)}
         </p>
       )}

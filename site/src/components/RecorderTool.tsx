@@ -99,7 +99,7 @@ export default function RecorderTool() {
       {clip && (
         <div className="space-y-3">
           <audio controls src={clip.url} className="w-full" />
-          <Button asChild>
+          <Button asChild className="h-auto min-h-9 max-w-full whitespace-normal [overflow-wrap:anywhere]">
             <a href={clip.url} download={`recording.${clip.ext}`}>Download recording.{clip.ext} ({formatBytes(clip.size)})</a>
           </Button>
         </div>

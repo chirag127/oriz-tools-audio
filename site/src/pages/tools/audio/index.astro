@@ -15,8 +15,8 @@ const cards = TOOLS.map((t) => ({ title: t.name, href: toolHref(t.slug), descrip
 ---
 
 <BaseLayout title="Audio tools" description="Free audio tools that run in your browser: text to speech, convert, trim, voice recorder and speech to text.">
-  <h1 class="text-3xl font-bold tracking-tight">Audio tools</h1>
-  <p class="mt-2 text-lg text-muted-foreground">Free tools that run in your browser. Your audio never leaves your device.</p>
+  <h1 class="text-balance text-3xl font-bold tracking-tight">Audio tools</h1>
+  <p class="oriz-reading mt-2 max-w-3xl text-muted-foreground">Free tools that run in your browser. Conversion, trimming and recording stay on your device. Speech features may use your browser's speech service.</p>
   <div class="mt-6">
     <CardGrid items={cards} label="Audio tools" />
   </div>

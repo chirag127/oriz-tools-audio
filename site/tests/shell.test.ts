@@ -35,11 +35,11 @@ describe.each(pages)('page /tools/audio/%s', (path) => {
     expect(html).not.toContain('max-w-4xl')
   })
 
-  it('has the kit footer with the AGPL license and the Cookies link', () => {
+  it('has the kit footer with the MIT license and the Cookies link', () => {
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
-    expect(footer).toContain('AGPL-3.0-or-later')
+    expect(footer).toContain('MIT')
     expect(footer).toContain('href="/legal/cookies/">Cookies</a>')
-    expect(html).not.toMatch(/\bMIT\b/)
+    expect(html).not.toMatch(/\bAGPL\b/)
     expect(html).not.toContain('Cookie policy')
   })
 

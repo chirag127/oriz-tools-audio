@@ -70,11 +70,11 @@ export default function TrimTool() {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={`Start (${formatTime(start)})`} htmlFor="start">
               <input id="start" type="range" min={0} max={duration} step={0.01} value={start} className="w-full" onChange={(e) => setStart(Math.min(Number(e.target.value), end))} />
-              <input aria-label="Start time" className="w-full rounded-md border bg-background px-2 py-1 text-sm" defaultValue="0:00" key={`s${start.toFixed(1)}`} onBlur={(e) => setTime('start', e.target.value)} />
+              <input aria-label="Start time" className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base md:text-sm" defaultValue={formatTime(start)} key={`s${start.toFixed(1)}`} onBlur={(e) => setTime('start', e.target.value)} />
             </Field>
             <Field label={`End (${formatTime(end)})`} htmlFor="end">
               <input id="end" type="range" min={0} max={duration} step={0.01} value={end} className="w-full" onChange={(e) => setEnd(Math.max(Number(e.target.value), start))} />
-              <input aria-label="End time" className="w-full rounded-md border bg-background px-2 py-1 text-sm" defaultValue={formatTime(end)} key={`e${end.toFixed(1)}`} onBlur={(e) => setTime('end', e.target.value)} />
+              <input aria-label="End time" className="h-9 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base md:text-sm" defaultValue={formatTime(end)} key={`e${end.toFixed(1)}`} onBlur={(e) => setTime('end', e.target.value)} />
             </Field>
           </div>
           <p className="text-sm text-muted-foreground">Selected length: {formatTime(end - start)} of {formatTime(duration)}.</p>

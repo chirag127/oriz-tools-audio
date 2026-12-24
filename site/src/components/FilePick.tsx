@@ -5,7 +5,7 @@ export function FilePick({ onFile, label = 'Choose audio file' }: { onFile: (f: 
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div
-      className="flex flex-col items-center gap-3 rounded-lg border border-dashed p-6 text-center"
+      className="flex min-w-0 flex-col items-center gap-3 rounded-lg border border-dashed p-4 text-center sm:p-6"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
@@ -26,7 +26,7 @@ export function FilePick({ onFile, label = 'Choose audio file' }: { onFile: (f: 
           e.target.value = '';
         }}
       />
-      <Button type="button" onClick={() => ref.current?.click()}>
+      <Button type="button" className="h-auto min-h-9 max-w-full whitespace-normal" onClick={() => ref.current?.click()}>
         {label}
       </Button>
     </div>

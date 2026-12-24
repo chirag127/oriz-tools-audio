@@ -71,6 +71,9 @@ describe('sample helpers', () => {
     const p = peaks(Float32Array.from([0.5, -0.25, 1, -1]), 2)
     expect(p).toEqual([{ min: -0.25, max: 0.5 }, { min: -1, max: 1 }])
   })
+  it('includes the final sample when the bucket count does not divide the length', () => {
+    expect(peaks(Float32Array.from([0, 0, 0, 0, 1]), 2)).toEqual([{ min: 0, max: 0 }, { min: 0, max: 1 }])
+  })
 })
 
 describe('time and name helpers', () => {
