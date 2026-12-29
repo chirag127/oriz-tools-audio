@@ -1,7 +1,7 @@
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Label } from '@chirag127/oriz-shell/ui/label';
-import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select';
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import type { ReactNode } from 'react';
 
 export { Button, Label, NativeSelect, NativeSelectOption, Textarea };
