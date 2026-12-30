@@ -2,9 +2,9 @@
 import ToolShell from '~/layouts/ToolShell.astro';
 import TtsTool from '~/components/TtsTool';
 const steps = [{"title":"Add text","text":"Type or paste the text you want to hear."},{"title":"Pick a voice","text":"Choose a voice, then set speed, pitch and volume."},{"title":"Press Speak","text":"Listen, pause or stop at any time."}];
-const faqs = [{"question":"Is my text uploaded?","answer":"No. The voices come from your browser or device. Your text stays on your device."},{"question":"Why are the voices different on each device?","answer":"Each browser and operating system ships its own voices."},{"question":"Can I save the audio as a file?","answer":"Not here. The browser speech tool plays sound but does not give a file."}];
+const faqs = [{"question":"Is my text uploaded?","answer":"The selected browser or operating-system voice may process your text locally or send it to a remote speech service. Check the selected voice and your browser or operating system's privacy information before entering sensitive text."},{"question":"Why are the voices different on each device?","answer":"Each browser and operating system offers its own local or remote voices."},{"question":"Can I save the audio as a file?","answer":"Not here. The browser speech tool plays sound but does not give a file."}];
 ---
 
-<ToolShell slug="text-to-speech" name="Text to speech" tagline="Read any text aloud with the voices on your device." description="Free online text to speech. Pick a voice, set speed and pitch, and listen. Runs in your browser with no upload." steps={steps} faqs={faqs} privacyNote="Runs fully in your browser. Your text never leaves your device.">
+<ToolShell slug="text-to-speech" name="Text to speech" tagline="Read text aloud with a voice offered by your browser or operating system." description="Free online text to speech. Pick a browser or operating-system voice, set speed and pitch, and listen. Selected voices may use a remote speech service." steps={steps} faqs={faqs} privacyNote="Your selected browser or operating-system voice may send text to a remote speech service. Do not enter sensitive text unless you trust that service.">
   <TtsTool client:load />
 </ToolShell>

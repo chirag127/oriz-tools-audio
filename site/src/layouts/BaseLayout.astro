@@ -28,4 +28,8 @@ const footer = {
 
 <PageFrame title={title} description={description} siteName={name} siteUrl="https://oriz.in" header={header} sidebar={SIDEBAR} footer={footer}>
   <slot />
+  <aside aria-label="MP3 encoder license and source" class="mt-8 rounded-lg border p-4 text-sm">
+    MP3 conversion and trimming use @breezystack/lamejs 1.2.7, covered by the GNU LGPL.
+    <a href="/tools/audio/source/" class="underline">Encoder notices, source and recombination instructions</a>.
+  </aside>
 </PageFrame>

@@ -1,0 +1,10 @@
+The MP3 conversion and trimming code bundles @breezystack/lamejs 1.2.7, identified by its published package metadata as LGPL-3.0. It is not merely a link to an independently downloaded encoder.
+
+Published source revision (npm gitHead): 1fb0ef5fa177413107e2e107d054a9b994e3f79c
+https://registry.npmjs.org/@breezystack%2Flamejs/1.2.7
+https://github.com/gideonstele/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c
+The repository was formerly named shijinyu/lamejs. Its README describes a fork of zhuker/lamejs adding ES modules and TypeScript declarations and removing Bower support. The matching vite.config.ts builds src/js/index.js into ES-module and IIFE distributions.
+
+The package attributes Alex Zhukov. Its short installed LICENSE note points to https://lame.sourceforge.net and advises separate linking and acknowledgement; it is not the full LGPL text. Full LGPL version 3 and GPL version 3 texts accompany this file as lamejs-LGPL-3.0.txt and lamejs-GPL-3.0.txt.
+
+This source pointer and these license texts do not establish a complete recipient replacement mechanism for the emitted combined chunk. LGPL section 4 requires applicable notices and either suitable shared-library replacement or Minimal Corresponding Source plus Corresponding Application Code permitting recombination with a modified library. Exact upstream copyright coverage, source-to-binary correspondence, and delivery of the necessary application/build inputs remain release-review obligations. No claim is made that a repository link alone satisfies them.

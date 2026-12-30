@@ -1,0 +1,17 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+---
+<BaseLayout title="Audio encoder source and licenses" description="MP3 encoder notices and source recombination information.">
+  <article class="space-y-6">
+    <h1 class="text-3xl font-semibold">Audio encoder source and licenses</h1>
+    <p>MP3 conversion and trimming use @breezystack/lamejs 1.2.7 (Alex Zhukov and upstream contributors), identified by its package metadata as LGPL-3.0. The encoder is bundled with the application, not loaded as an independently replaceable library.</p>
+    <p><a class="underline" href="/tools/audio/third-party-licenses/lamejs-LGPL-3.0.txt">GNU LGPL version 3</a> · <a class="underline" href="/tools/audio/third-party-licenses/lamejs-GPL-3.0.txt">GNU GPL version 3</a> · <a class="underline" href="/tools/audio/third-party-licenses/lamejs-SOURCE.txt">Source provenance and limitations</a></p>
+    <p>The Oriz application remains under its MIT license; third-party components retain their own licenses. Oriz does not restrict modification of the encoder portions or reverse engineering for debugging those modifications. The encoder is provided without warranty under its applicable license.</p>
+    <h2 class="text-xl font-semibold">Source delivery status</h2>
+    <p>A matching source-delivery candidate is being prepared for independent review. It is not yet published or verified for recipient recombination. This page is not a written source offer or a claim that source-delivery obligations have been satisfied. Publication of the bundled encoder remains held pending that review.</p>
+    <p>The candidate retains encoder revision <code>1fb0ef5fa177413107e2e107d054a9b994e3f79c</code>, preferred JavaScript source, build inputs, notices, and matching Audio application source and pinned vendor packages. Upstream attribution evidence includes earlier LGPL version-2-or-later notices; the package metadata does not replace those notices.</p>
+    <h2 class="text-xl font-semibold">Recombination approach</h2>
+    <p>In an isolated copy, rebuild an interface-compatible modified encoder, substitute that local package in the Audio manifest, regenerate the native lockfile, and rebuild Audio. Both Convert and Trim must be checked with MP3 output before the delivery is accepted. No encoder replacement, paid service or new provider is required.</p>
+    <p>The pinned upstream Vite configuration copies <code>src/type.d.ts</code>, but that revision contains <code>type.d.ts</code> at its root instead. Preserve the upstream files unchanged in the source delivery. In a disposable build copy only, copy the root declaration to the expected path and record that preparation explicitly. This proposed procedure has not yet been built or verified.</p>
+  </article>
+</BaseLayout>
